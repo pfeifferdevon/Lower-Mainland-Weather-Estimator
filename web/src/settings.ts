@@ -10,8 +10,6 @@ export interface Settings {
   start: string;
   weeks: number;
   workNeeded: number;
-  useForecast: boolean;
-  useSeasonal: boolean;
   /** Limits are kept per work type, so switching back and forth loses nothing. */
   limits: Record<WorkType, Rules>;
   /** Facts about the job, shared by all work types. */
@@ -29,8 +27,6 @@ const fresh = (): Settings => ({
   start: today(),
   weeks: DEFAULT_WEEKS,
   workNeeded: 40,
-  useForecast: true,
-  useSeasonal: true,
   limits: { earthworks: WORK_TYPES.earthworks.rules, paving: WORK_TYPES.paving.rules, concrete: WORK_TYPES.concrete.rules },
   job: { site: "standard", lowSiteDays: 1, workWeek: 5 },
 });
@@ -41,8 +37,6 @@ export const toRequest = (s: Settings, type = s.workType): EstimateRequest => ({
   start: s.start,
   weeks: s.weeks,
   workNeeded: Math.min(s.workNeeded, s.weeks * s.job.workWeek),
-  useForecast: s.useForecast,
-  useSeasonal: s.useSeasonal,
   rules: { ...s.limits[type], ...s.job },
 });
 
@@ -77,16 +71,14 @@ export function load(): Settings {
   try {
     const current = localStorage.getItem(KEY);
     const saved = current ?? OLD_KEYS.map((k) => localStorage.getItem(k)).find((v) => v) ?? "";
-    const { savedOn, ...s } = JSON.parse(saved) as Settings & { savedOn: string };
+    // The forecasts could once be switched off. They now always apply, so those choices are dropped.
+    const { savedOn, useForecast: _forecast, useSeasonal: _seasonal, ...s } = JSON.parse(saved) as Settings & { savedOn: string; useForecast?: boolean; useSeasonal?: boolean };
     if (!current) update(s);
     // Steep slope was once a site type.
     if (!(s.job.site in SITE_TYPES)) s.job.site = "standard";
     // Dates chosen on an earlier day are out of date, so a new day opens on the next three months.
     if (savedOn !== today()) s.start = start.start;
     if (savedOn !== today() || !s.weeks) s.weeks = start.weeks;
-    // The forecast choices were added later.
-    s.useForecast ??= true;
-    s.useSeasonal ??= true;
     for (const t of types) checkRequest(toRequest(s, t));
     return s;
   } catch {

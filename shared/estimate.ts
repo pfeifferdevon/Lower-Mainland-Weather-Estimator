@@ -118,7 +118,7 @@ const LOOK_BACK = 5;
 
 /** The part of the forecast that falls inside the requested dates, as day offsets from the start. */
 function overlap(req: EstimateRequest, forecast: Forecast | null) {
-  if (!forecast || !req.useForecast) return null;
+  if (!forecast) return null;
   const shift = toDay(forecast.from) - toDay(req.start);
   const from = Math.max(0, shift);
   const to = Math.min(req.weeks * 7 - 1, toDay(forecast.to) - toDay(req.start));
@@ -265,7 +265,7 @@ function play(w: Weather, req: EstimateRequest, { forecast = null, seasonal = nu
   let outcomes: Outcome[] = near ? joined : seasons;
 
   let far: SeasonalSpan | null = null;
-  if (seasonal && req.useSeasonal) {
+  if (seasonal) {
     const start = toDay(req.start);
     const first = near ? start + near.span.to + 1 : start;
     const last = start + req.weeks * 7 - 1;
@@ -391,8 +391,6 @@ export function checkRequest(body: unknown): EstimateRequest {
     start: b.start,
     weeks,
     workNeeded: num(b.workNeeded, "workNeeded"),
-    useForecast: bool(b.useForecast ?? true, "useForecast"),
-    useSeasonal: bool(b.useSeasonal ?? true, "useSeasonal"),
     rules: {
       rain: { on: bool(rain.on, "rain"), mm: num(rain.mm, "rain"), window: pick(rain.window, ["work", "day"] as const, "rain window") },
       dayAfter: { on: bool(after.on, "dayAfter"), mm: num(after.mm, "dayAfter"), stops: bool(after.stops, "dayAfter") },

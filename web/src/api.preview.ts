@@ -16,7 +16,7 @@ const seasonal = file("cansips.json").then((t) => JSON.parse(t) as Seasonal, () 
 const outlook = async () => ({ forecast: await forecast, seasonal: await seasonal });
 
 export const getAreas = () =>
-  (index ??= Promise.all([file("areas.json"), forecast]).then(([t, f]) => ({ ...(JSON.parse(t) as AreaIndex), forecast: f && { from: f.from, to: f.to } })));
+  (index ??= file("areas.json").then((t) => JSON.parse(t) as AreaIndex));
 
 async function weatherFor(id: string): Promise<Weather> {
   const areas = await getAreas();
