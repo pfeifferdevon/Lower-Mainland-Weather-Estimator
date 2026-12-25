@@ -1,0 +1,111 @@
+{
+ "from": "2026-11-26",
+ "to": "2026-12-25",
+ "areas": {
+  "abbotsford": {
+   "lat": 49.0253,
+   "lon": -122.36,
+   "rain": 0.62,
+   "high": 3.1,
+   "low": 0.5
+  },
+  "agassiz-kent": {
+   "lat": 49.2431,
+   "lon": -121.7603,
+   "rain": 0.56,
+   "high": 6.0,
+   "low": 3.9
+  },
+  "burnaby-new-westminster": {
+   "lat": 49.24,
+   "lon": -122.95,
+   "rain": 0.49,
+   "high": 3.6,
+   "low": 1.2
+  },
+  "chilliwack": {
+   "lat": 49.1061,
+   "lon": -121.97,
+   "rain": 0.53,
+   "high": 5.5,
+   "low": 3.2
+  },
+  "coquitlam-port-coquitlam-port-moody": {
+   "lat": 49.2792,
+   "lon": -122.8814,
+   "rain": 0.61,
+   "high": 3.2,
+   "low": 0.2
+  },
+  "delta": {
+   "lat": 49.1258,
+   "lon": -123.0022,
+   "rain": 0.48,
+   "high": 2.1,
+   "low": -1.8
+  },
+  "langley": {
+   "lat": 49.1447,
+   "lon": -122.551,
+   "rain": 0.57,
+   "high": 3.1,
+   "low": 1.3
+  },
+  "maple-ridge-pitt-meadows": {
+   "lat": 49.2083,
+   "lon": -122.69,
+   "rain": 0.59,
+   "high": 3.4,
+   "low": 1.2
+  },
+  "mission": {
+   "lat": 49.1525,
+   "lon": -122.2706,
+   "rain": 0.57,
+   "high": 3.8,
+   "low": 1.0
+  },
+  "north-vancouver": {
+   "lat": 49.3148,
+   "lon": -123.1153,
+   "rain": 0.47,
+   "high": 3.5,
+   "low": 1.6
+  },
+  "richmond": {
+   "lat": 49.1947,
+   "lon": -123.1839,
+   "rain": 0.38,
+   "high": 2.5,
+   "low": -0.5
+  },
+  "surrey": {
+   "lat": 49.1092,
+   "lon": -122.6976,
+   "rain": 0.57,
+   "high": 2.5,
+   "low": 0.6
+  },
+  "vancouver": {
+   "lat": 49.2954,
+   "lon": -123.1219,
+   "rain": 0.36,
+   "high": 4.0,
+   "low": 2.2
+  },
+  "west-vancouver": {
+   "lat": 49.347,
+   "lon": -123.1933,
+   "rain": 0.48,
+   "high": 3.0,
+   "low": 1.1
+  },
+  "white-rock": {
+   "lat": 49.0181,
+   "lon": -122.7839,
+   "rain": 0.6,
+   "high": 2.1,
+   "low": -0.2
+  }
+ }
+}
