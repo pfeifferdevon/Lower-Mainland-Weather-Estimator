@@ -30,8 +30,6 @@ export interface AreaIndex {
   firstDay: string;
   completeThrough: string;
   areas: Area[];
-  /** The days the saved weather forecast covers, when there is one. */
-  forecast?: ForecastSpan | null;
 }
 
 export interface ForecastSpan {
@@ -83,10 +81,6 @@ export interface EstimateRequest {
   rules: Rules;
   /** Days of work the job needs, for the finish date. */
   workNeeded: number;
-  /** Use the weather forecast for the days it covers. */
-  useForecast: boolean;
-  /** Use the seasonal forecast for the days after that. */
-  useSeasonal: boolean;
 }
 
 export type Reason = "rain" | "cold" | "heat";
@@ -132,11 +126,11 @@ export interface Estimate extends Summary {
   seasons: Season[];
   /** The same figures from the past seasons alone. */
   history: Summary;
-  /** The dates and working days taken from the forecast; null when it is off or covers none of them. */
+  /** The dates and working days taken from the forecast; null when it covers none of them. */
   forecast: (ForecastSpan & { days: ForecastDay[] }) | null;
   /** Average workable days in each week. */
   byWeek: number[];
-  /** The seasonal forecast, and the workable days it adds or takes away on average; null when unused. */
+  /** The seasonal forecast, and the workable days it adds or takes away on average; null when it does not reach them. */
   seasonal: (SeasonalSignal & { days: number }) | null;
   lostBy: Record<Reason, number>;
   /** Dates the needed work is done; null when that takes longer than the chosen length. */

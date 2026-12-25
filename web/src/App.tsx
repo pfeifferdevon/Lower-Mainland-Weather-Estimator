@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { SITE_TYPES, WORK_TYPES } from "../../shared/defaults.ts";
 import { isIsoDate, toDay, toIso } from "../../shared/dates.ts";
 import { LIMITS } from "../../shared/estimate.ts";
-import type { AreaIndex, AreaSummary, Estimate, ForecastSpan, SiteType, WorkType } from "../../shared/types.ts";
+import type { AreaIndex, AreaSummary, Estimate, SiteType, WorkType } from "../../shared/types.ts";
 import accuracy from "./accuracy.json";
 import { getAreas, getComparison, getEstimate } from "./api.ts";
 import { dayName, days, fullDate, monthYear } from "./format.ts";
@@ -100,8 +100,6 @@ export function App() {
           </label>
         </form>
         <Length settings={settings} onChange={(weeks) => change({ weeks })} />
-        <ForecastChoice settings={settings} span={index?.forecast ?? null} onChange={(useForecast) => change({ useForecast })} />
-        <SeasonalChoice on={settings.useSeasonal} result={result} onChange={(useSeasonal) => change({ useSeasonal })} />
       </header>
 
       <Limits settings={settings} area={area} heatDaysLost={result?.lostBy.heat} change={change} />
@@ -153,39 +151,6 @@ function Length({ settings: s, onChange }: { settings: Settings; onChange: (week
       </div>
       <Slider id="weeks" label="Or set the number of weeks" unit="" range={LIMITS.weeks} value={s.weeks} onChange={onChange} />
     </section>
-  );
-}
-
-/** Says whether the forecast reaches the chosen dates, and lets the user leave it out. */
-function ForecastChoice({ settings: s, span, onChange }: { settings: Settings; span: ForecastSpan | null; onChange: (on: boolean) => void }) {
-  if (!span) return null;
-  const end = toIso(toDay(s.start) + s.weeks * 7 - 1);
-  const from = s.start > span.from ? s.start : span.from;
-  const to = end < span.to ? end : span.to;
-  if (from > to) {
-    return <p className="forecast-choice">Your dates are outside Environment Canada's 10-day forecast ({fullDate(span.from)} to {fullDate(span.to)}).</p>;
-  }
-  return (
-    <label className="forecast-choice">
-      <input id="use-forecast" type="checkbox" checked={s.useForecast} onChange={(e) => onChange(e.target.checked)} />
-      <span>
-        <strong>Use Environment Canada's 10-day forecast</strong>
-        {" "}for {fullDate(from)} to {fullDate(to)}.
-      </span>
-    </label>
-  );
-}
-
-function SeasonalChoice({ on, result: r, onChange }: { on: boolean; result: Estimate | null; onChange: (on: boolean) => void }) {
-  const reach = !on || !r ? "" : r.seasonal ? ` for ${fullDate(r.seasonal.from)} to ${fullDate(r.seasonal.to)}.` : ". It doesn't reach your dates yet.";
-  return (
-    <label className="forecast-choice">
-      <input id="use-seasonal" type="checkbox" checked={on} onChange={(e) => onChange(e.target.checked)} />
-      <span>
-        <strong>Use Environment Canada's seasonal forecast (CanSIPS)</strong>
-        {reach} It adjusts what past seasons show.
-      </span>
-    </label>
   );
 }
 

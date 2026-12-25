@@ -12,7 +12,7 @@ const table = (name: string) => {
   return rows.map((line) => Object.fromEntries(line.split(",").map((cell, i) => [keys[i]!, cell])));
 };
 const ask = (area: string, workType: WorkType, start: string, change: Partial<Rules> = {}): EstimateRequest => ({
-  area, workType, start, weeks: 13, workNeeded: 40, useForecast: true, useSeasonal: true, rules: { ...WORK_TYPES[workType].rules, ...change },
+  area, workType, start, weeks: 13, workNeeded: 40, rules: { ...WORK_TYPES[workType].rules, ...change },
 });
 const run = (r: EstimateRequest) => estimate(weather.get(r.area)!, r);
 const tri = "coquitlam-port-coquitlam-port-moody";
@@ -120,9 +120,8 @@ describe("forecast", () => {
     expect(estimate(w, paving, { forecast: made(all(0), 3) }).typical).toBe(0);
     expect(estimate(w, paving, { forecast: made(all(0), 9) }).typical).toBeGreaterThanOrEqual(4);
   });
-  it("a forecast that is off, for other dates or for another area changes nothing", () => {
+  it("a forecast for other dates or for another area changes nothing", () => {
     const plain = estimate(w, base);
-    expect(estimate(w, { ...base, useForecast: false }, { forecast: made(all(50)) })).toEqual(plain);
     expect(estimate(w, base, { forecast: made(all(50), 9, "2026-12-01", "2026-12-10") })).toEqual(plain);
     expect(estimate(w, base, { forecast: { ...made(all(50)), areas: {} } })).toEqual(plain);
     expect(plain.forecast).toBeNull();
@@ -206,9 +205,7 @@ describe("seasonal forecast", () => {
       expect(z < 0 ? e.finish.typical! <= plain.finish.typical! : e.finish.typical! >= plain.finish.typical!).toBe(true);
     }
   });
-  it("changes nothing when it is off or does not reach the dates", () => {
-    const r = ask(tri, "paving", "2026-12-25");
-    expect(estimate(w, { ...r, useSeasonal: false }, { seasonal })).toEqual(estimate(w, r));
+  it("changes nothing when it does not reach the dates", () => {
     for (const start of ["2027-04-01", "2024-06-30", "2020-01-01"]) {
       const far = ask(tri, "paving", start);
       expect(estimate(w, far, { seasonal: { ...seasonal, issues: Object.fromEntries(Object.entries(seasonal.issues).filter(([k]) => k <= "2026-12")) } })).toEqual(estimate(w, far));

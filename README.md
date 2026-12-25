@@ -34,6 +34,7 @@ Pages must be set to **GitHub Actions** under Settings > Pages > Source. To run 
 - Only 10 of the 16 days are used. `scripts/check_forecast.py` compared 30 daily runs (November 26 to December 25, 2026) with 14 stations: days 1 to 10 beat the past seasons on every default rain and temperature limit, and days 11 to 15 did not.
 - The same script fits a rain factor and temperature offsets for each area (`server/data/forecast-calibration.json`), because the grid spreads mountain rain and cold over the valley. They come from one wet month, so rerun it each season. Burnaby has no current station and uses the average of its neighbours.
 - Snow depth is not in the forecast, so the snow rule always uses past seasons.
+- Both forecasts always apply where they cover the chosen dates. The result panel says which ones were used.
 
 ## Seasonal forecast (CanSIPS)
 - [CanSIPS](https://dd.weather.gc.ca/today/model_cansips/100km/) gives monthly rain and temperature, 40 members, issued on the last day of the month before. The app uses four months from each issue.

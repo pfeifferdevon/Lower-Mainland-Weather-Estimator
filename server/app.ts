@@ -14,8 +14,7 @@ app.use(express.json({ limit: "20kb" }));
 const outlook = () => ({ forecast: currentForecast(), seasonal: currentSeasonal() });
 
 app.get("/api/areas", (_req, res) => {
-  const forecast = currentForecast();
-  res.json({ ...areaIndex, forecast: forecast && { from: forecast.from, to: forecast.to } });
+  res.json(areaIndex);
 });
 
 /** The estimate for one area, with every past season behind it. */
