@@ -1,0 +1,23 @@
+# Installed packages
+node_modules/
+
+# Build output
+dist/
+dist-preview/
+
+# Half-finished forecast downloads
+*.part
+
+# Python cache
+__pycache__/
+
+# Local settings and secrets
+.env
+.env.*
+
+# Logs, editor and system files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

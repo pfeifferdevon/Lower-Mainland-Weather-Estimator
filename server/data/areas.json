@@ -1,0 +1,81 @@
+{
+ "firstDay": "1976-01-01",
+ "completeThrough": "2026-12-11",
+ "areas": [
+  {
+   "id": "abbotsford",
+   "name": "Abbotsford",
+   "snowRecordPct": 67
+  },
+  {
+   "id": "agassiz-kent",
+   "name": "Agassiz (Kent)",
+   "snowRecordPct": 87
+  },
+  {
+   "id": "burnaby-new-westminster",
+   "name": "Burnaby & New Westminster",
+   "snowRecordPct": 59
+  },
+  {
+   "id": "chilliwack",
+   "name": "Chilliwack",
+   "snowRecordPct": 66
+  },
+  {
+   "id": "coquitlam-port-coquitlam-port-moody",
+   "name": "Coquitlam, Port Coquitlam & Port Moody",
+   "snowRecordPct": 95
+  },
+  {
+   "id": "delta",
+   "name": "Delta",
+   "snowRecordPct": 96
+  },
+  {
+   "id": "langley",
+   "name": "Langley",
+   "snowRecordPct": 76
+  },
+  {
+   "id": "maple-ridge-pitt-meadows",
+   "name": "Maple Ridge & Pitt Meadows",
+   "snowRecordPct": 92
+  },
+  {
+   "id": "mission",
+   "name": "Mission",
+   "snowRecordPct": 96
+  },
+  {
+   "id": "north-vancouver",
+   "name": "North Vancouver",
+   "snowRecordPct": 92
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "snowRecordPct": 16
+  },
+  {
+   "id": "surrey",
+   "name": "Surrey",
+   "snowRecordPct": 81
+  },
+  {
+   "id": "vancouver",
+   "name": "Vancouver",
+   "snowRecordPct": 4
+  },
+  {
+   "id": "west-vancouver",
+   "name": "West Vancouver",
+   "snowRecordPct": 6
+  },
+  {
+   "id": "white-rock",
+   "name": "White Rock",
+   "snowRecordPct": 6
+  }
+ ]
+}
