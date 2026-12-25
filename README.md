@@ -2,7 +2,7 @@
 
 This project analyzes weather forecasts and determines the upcoming number of days that will be unworkable in a given period for civil construction crews in the BC Lower Mainland.
 
-Live page: https://pfeifferdevon.github.io/lower-mainland-weather-estimator/
+Live page: https://pfeifferdevon.github.io/Lower-Mainland-Weather-Estimator/
 
 The web app estimates how many days the weather will let an outdoor civil crew work from any start date (three months by default, or 1 to 52 weeks), for 15 areas of the BC Lower Mainland. React and TypeScript front end, Node.js and TypeScript back end.
 
