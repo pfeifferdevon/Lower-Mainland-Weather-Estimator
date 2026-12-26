@@ -3,6 +3,7 @@ import { rename, writeFile } from "node:fs/promises";
 import { toDay, toIso } from "../shared/dates.ts";
 import type { Forecast, ForecastDays } from "../shared/types.ts";
 import { gridIndex, readMembers } from "./geps.ts";
+import { retry } from "./retry.ts";
 
 /**
  * Environment Canada's global ensemble (GEPS): 21 runs of the next 16 days, midnight UTC run, open data.
@@ -37,7 +38,9 @@ function between(values: number[], lat: number, lon: number): number {
 type Variable = "APCP_SFC_0" | "TMAX_TGL_2m" | "TMIN_TGL_2m";
 
 /** All members at the ten grid points, or null when that run is not out yet. */
-async function step(run: string, variable: Variable, hour: number): Promise<number[][] | null> {
+const step = (run: string, variable: Variable, hour: number) => retry(() => readStep(run, variable, hour));
+
+async function readStep(run: string, variable: Variable, hour: number): Promise<number[][] | null> {
   const day = run.replaceAll("-", "");
   const h = String(hour).padStart(3, "0");
   const url = `${SOURCE}/${day}/WXO-DD/ensemble/geps/grib2/raw/00/${h}/CMC_geps-raw_${variable}_latlon0p5x0p5_${day}00_P${h}_allmbrs.grib2`;

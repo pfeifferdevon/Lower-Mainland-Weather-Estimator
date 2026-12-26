@@ -18,7 +18,7 @@ Needs Node 22.18 or newer.
 - `npm run build:preview`: a stand-alone page in `dist-preview/` that runs the same estimate code in the browser, for trying the app without the server. The live page is this build.
 
 ## Hosting
-GitHub Pages serves the stand-alone build, so the live page runs without the Node server. `.github/workflows/pages.yml` tests, builds and publishes it on every push to `main`, and once a day with Environment Canada's newest forecasts. When a new seasonal forecast comes out, the same job commits `server/data/cansips.json` to `main`, so that later runs don't download it again. If the 10-day forecast can't be downloaded, the job fails and the last published page stays up.
+GitHub Pages serves the stand-alone build, so the live page runs without the Node server. `.github/workflows/pages.yml` tests, builds and publishes it on every push to `main`, and once a day with Environment Canada's newest forecasts. When a new seasonal forecast comes out, the same job commits `server/data/cansips.json` to `main`, so that later runs don't download it again. A download that fails is tried up to five more times over about two minutes. If the 10-day forecast still can't be downloaded, the job fails and the last published page stays up.
 
 Pages must be set to **GitHub Actions** under Settings > Pages > Source. To run the Node server instead, use `npm run build` and `npm start` on any Node host.
 

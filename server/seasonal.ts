@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { rename, writeFile } from "node:fs/promises";
 import type { Seasonal } from "../shared/types.ts";
+import { retry } from "./retry.ts";
 
 /**
  * Environment Canada's seasonal forecast (CanSIPS): 40 members, one issue a month, out on the last day of the month
@@ -46,7 +47,9 @@ const addMonths = (issue: string, n: number) => {
 };
 
 /** One member's month over the area, or null when that issue is not out. */
-async function member(issue: string, layer: string, lead: number): Promise<number | null> {
+const member = (issue: string, layer: string, lead: number) => retry(() => readMember(issue, layer, lead));
+
+async function readMember(issue: string, layer: string, lead: number): Promise<number | null> {
   const time = (month: string) => `${month}-01T00:00:00Z`;
   const url = `${SOURCE}&coverageid=${layer}&${BOX}&time=${time(addMonths(issue, lead))}&dim_reference_time=${time(issue)}`;
   const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
