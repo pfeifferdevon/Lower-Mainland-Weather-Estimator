@@ -231,7 +231,7 @@ function Results({ result: r, settings, areaName }: { result: Estimate | null; s
             <p>
               {r.actual && <strong>These dates have passed: {days(r.actual.workable)} days were workable. The estimate uses only the years before them. </strong>}
               {sources(r) && <strong>{sources(r)} Past seasons alone give {half(r.history.typical)} typical and {half(r.history.cautious)} conservative. </strong>}
-              The water rises with the share of days lost. The bar shows the typical share of days, and the line on it marks the conservative estimate. Public holidays are not taken out.
+              The bar shows the typical share of days, and the line on it marks the conservative estimate. Public holidays are not taken out.
             </p>
             <Copy text={text} />
           </div>
