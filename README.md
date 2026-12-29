@@ -35,6 +35,7 @@ Pages must be set to **GitHub Actions** under Settings > Pages > Source. To run 
 - The same script fits a rain factor and temperature offsets for each area (`server/data/forecast-calibration.json`), because the grid spreads mountain rain and cold over the valley. They come from one wet month, so rerun it each season. Burnaby has no current station and uses the average of its neighbours.
 - Snow depth is not in the forecast, so the snow rule always uses past seasons.
 - Both forecasts always apply where they cover the chosen dates. The result panel says which ones were used.
+- The sea behind the result (`web/src/Ocean.tsx`) rises with the typical share of days lost. It holds still for people who ask their device for less motion, and stops while off screen.
 
 ## Seasonal forecast (CanSIPS)
 - [CanSIPS](https://dd.weather.gc.ca/today/model_cansips/100km/) gives monthly rain and temperature, 40 members, issued on the last day of the month before. The app uses four months from each issue.
