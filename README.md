@@ -22,6 +22,9 @@ GitHub Pages serves the stand-alone build, so the live page runs without the Nod
 
 Pages must be set to **GitHub Actions** under Settings > Pages > Source. To run the Node server instead, use `npm run build` and `npm start` on any Node host.
 
+## Link preview
+LinkedIn and other sites read the `og:` tags in `web/index.html` and show `web/public/share.png`, a fixed picture of the result panel. After a design change, redraw it with `npm run build:preview` and `node scripts/share_image.cjs` (needs Playwright). LinkedIn keeps an old preview for a while; its [Post Inspector](https://www.linkedin.com/post-inspector/) fetches the new one.
+
 ## How it works
 - `server/`: Express API. `GET /api/areas`, `POST /api/estimate` (one area, all its past seasons), `POST /api/compare` (every area). It loads `server/data/*.csv` at start-up and needs no database.
 - `shared/`: the model. `estimate.ts` replays the same dates in the last 30 seasons with good records and counts workable days. `defaults.ts` holds the starting limits per work type. `rain.ts` converts 5 am to 5 pm rain into full-day totals.
