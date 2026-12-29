@@ -7,6 +7,7 @@ import accuracy from "./accuracy.json";
 import { getAreas, getComparison, getEstimate } from "./api.ts";
 import { dayName, days, fullDate, monthYear } from "./format.ts";
 import { Limits } from "./Limits.tsx";
+import { Ocean } from "./Ocean.tsx";
 import { SeasonGrid } from "./SeasonGrid.tsx";
 import { isDefault, load, save, toRequest, type Settings } from "./settings.ts";
 import { Slider } from "./Slider.tsx";
@@ -206,28 +207,34 @@ function Results({ result: r, settings, areaName }: { result: Estimate | null; s
   return (
     <>
       <section className="result" ref={box} aria-label="Estimate" aria-live="polite">
-        <div className="result-main">
-          <b>{typical}</b>
-          <p>
-            <strong>workable days out of {r.workingDays}</strong>
-            <span>in a typical season, {dates}</span>
-          </p>
+        <div className="scene">
+          <Ocean lost={(r.workingDays - typical) / r.workingDays} />
+          <div className="result-main">
+            <b>{typical}</b>
+            <p>
+              <strong>workable days out of {r.workingDays}</strong>
+              <span>in a typical season, {dates}</span>
+            </p>
+          </div>
+          <div className="cone-lane" />
+          <div className="result-side">
+            <p><b>{cautious}</b><span><strong>Conservative estimate</strong>The low-end number of workable days to expect. {r.forecast || r.seasonal ? "8 in 10 outcomes have" : "8 in 10 past seasons had"} this many or more.</span></p>
+            <p><b>{r.workingDays - typical}</b><span><strong>Days lost to weather</strong>In a typical season. The conservative estimate allows for {r.workingDays - cautious}.</span></p>
+          </div>
         </div>
-        <div className="result-side">
-          <p><b>{cautious}</b><span><strong>Conservative estimate</strong>The low-end number of workable days to expect. {r.forecast || r.seasonal ? "8 in 10 outcomes have" : "8 in 10 past seasons had"} this many or more.</span></p>
-          <p><b>{r.workingDays - typical}</b><span><strong>Days lost to weather</strong>In a typical season. The conservative estimate allows for {r.workingDays - cautious}.</span></p>
-        </div>
-        <div className="gauge" aria-hidden="true">
-          <i style={{ width: share(typical) }} />
-          <u style={{ left: share(cautious) }} />
-        </div>
-        <div className="result-foot">
-          <p>
-            {r.actual && <strong>These dates have passed: {days(r.actual.workable)} days were workable. The estimate uses only the years before them. </strong>}
-            {sources(r) && <strong>{sources(r)} Past seasons alone give {half(r.history.typical)} typical and {half(r.history.cautious)} conservative. </strong>}
-            The bar shows the typical share of days, and the line on it marks the conservative estimate. Public holidays are not taken out.
-          </p>
-          <Copy text={text} />
+        <div className="seabed">
+          <div className="gauge" aria-hidden="true">
+            <i style={{ width: share(typical) }} />
+            <u style={{ left: share(cautious) }} />
+          </div>
+          <div className="result-foot">
+            <p>
+              {r.actual && <strong>These dates have passed: {days(r.actual.workable)} days were workable. The estimate uses only the years before them. </strong>}
+              {sources(r) && <strong>{sources(r)} Past seasons alone give {half(r.history.typical)} typical and {half(r.history.cautious)} conservative. </strong>}
+              The bar shows the typical share of days, and the line on it marks the conservative estimate. Public holidays are not taken out.
+            </p>
+            <Copy text={text} />
+          </div>
         </div>
       </section>
       {passed && (
