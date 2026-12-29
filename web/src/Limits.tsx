@@ -41,7 +41,7 @@ export function Limits({ settings, area, heatDaysLost, change }: Props) {
       <div className="limit-grid">
         <Slider {...rule("rain", "mm")} label="Rain reaches" unit=" mm">
           <div className="pair" role="radiogroup" aria-label="Hours of rain to count">
-            {([["work", "4 am to 8 pm"], ["day", "All 24 hours"]] as const).map(([w, text]) => (
+            {([["work", "5 am to 5 pm"], ["day", "All 24 hours"]] as const).map(([w, text]) => (
               <label key={w}>
                 <input
                   type="radio" name="rain-window" id={`rain-${w}`} checked={r.rain.window === w}
@@ -60,9 +60,7 @@ export function Limits({ settings, area, heatDaysLost, change }: Props) {
         </Slider>
 
         <Slider {...rule("dayAfter", "mm")} label="Rain from prior day exceeds" unit=" mm">
-          <p className="hint">
-            {r.dayAfter.stops ? "Counts as a full day lost." : "Counts as half a day lost, since crews work about half of these days."}
-          </p>
+          {r.dayAfter.stops && <p className="hint">Counts as a full day lost.</p>}
         </Slider>
         <Slider {...rule("cold", "high")} label={r.cold.below ? "Daytime high below" : "Daytime high at or below"} unit=" °C" />
         <Slider {...rule("frost", "low")} label="Overnight low below" unit=" °C" />

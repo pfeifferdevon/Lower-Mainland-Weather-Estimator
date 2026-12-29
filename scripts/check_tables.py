@@ -26,7 +26,7 @@ def lost(stop, after=False):
     return share.where(rain.notna() & before.notna())
 
 RULES = {
-    "earthworks": lost(rain >= 14, after=True),
+    "earthworks": lost(rain >= 18.5, after=True),
     "paving": lost((rain >= 2) | (before > 5) | (high < 7) | (low < 0)),
     "concrete": lost((rain >= 5) | (high >= 32)),
 }

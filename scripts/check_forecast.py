@@ -119,7 +119,7 @@ def main(history, cache):
     column = {"APCP": "precip_mm", "TMAX": "tmax_c", "TMIN": "tmin_c"}
     key = {"APCP": "rain", "TMAX": "high", "TMIN": "low"}
     scores = []
-    for var, limit in (("APCP", 14), ("APCP", 5), ("APCP", 2), ("TMAX", 7), ("TMIN", 0)):
+    for var, limit in (("APCP", 18.5), ("APCP", 5), ("APCP", 2), ("TMAX", 7), ("TMIN", 0)):
         stops = (lambda x: x >= limit) if var == "APCP" else (lambda x: x < limit)
         base = {a: stops(g[column[var]].dropna()).mean() for a, g in past.groupby("city")}
         for rows, fitted in halves:

@@ -1,6 +1,6 @@
 export type WorkType = "earthworks" | "paving" | "concrete";
 export type SiteType = "standard" | "low";
-/** "work" counts rain from 4 am to 8 pm; "day" counts the full 24 hours. */
+/** "work" counts rain from 5 am to 5 pm; "day" counts the full 24 hours. */
 export type RainWindow = "work" | "day";
 
 export interface Rules {

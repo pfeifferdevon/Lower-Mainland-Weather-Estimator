@@ -389,7 +389,7 @@ function About({ settings, throughYear }: { settings: Settings; throughYear: str
       </p>
       <p>
         After that, Environment Canada's seasonal forecast (CanSIPS) moves the count up or down for up to four months. Rain moves every type of
-        work, and temperature moves paving too. For three-month estimates in 2026 it cut the average miss from 2.0 to 1.9 days for pipe and
+        work, and temperature moves paving too. For three-month estimates in 2026 it cut the average miss from 1.8 to 1.7 days for pipe and
         earthworks, 2.9 to 2.5 for concrete and 6.2 to 3.9 for paving. Over 1990 to 2020 the gain was much smaller, at 0.2 days for paving and
         less than 0.1 for the others.
       </p>
