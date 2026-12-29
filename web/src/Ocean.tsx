@@ -6,8 +6,16 @@ const CONE = 92;
 const wave = (x: number, t: number) =>
   7 * Math.sin(x / 95 + t * 0.9) + 4 * Math.sin(x / 47 - t * 1.3) + 2 * Math.sin(x / 23 + t * 2.1);
 
-/** Share of the scene's height under water. In step with the days lost, but always showing some sea and room for the cone. */
-const depth = (lost: number) => 0.1 + 0.68 * Math.min(Math.max(lost, 0), 1);
+/** Share of days lost at which the sea is full. Few real periods lose more than half. */
+const FULL = 0.6;
+/** Sky kept above a full sea, in pixels, so the cone still fits on the highest wave. */
+const HEADROOM = 86;
+
+/** Distance from the top of a scene of height h to the water. Some sea always shows, even with no days lost. */
+const surface = (h: number, lost: number) => {
+  const empty = h * 0.9;
+  return empty - (empty - HEADROOM) * Math.min(Math.max(lost / FULL, 0), 1);
+};
 
 function sea(c: CanvasRenderingContext2D, w: number, h: number, top: (x: number) => number, fill: string | CanvasGradient, crest?: string) {
   c.beginPath();
@@ -86,7 +94,7 @@ export function Ocean({ lost }: { lost: number }) {
     let visible = true;
 
     const draw = () => {
-      const y = h * (1 - depth(level));
+      const y = surface(h, level);
       c.clearRect(0, 0, w, h);
       sea(c, w, h, (x) => y - 9 + wave(x * 0.8 + 400, t * 0.7), "#2a7599");
 
