@@ -80,7 +80,7 @@ def workable_days():
         rain, before = d.rain_mm, d.rain_mm.shift(1)
         known = rain.notna() & before.notna() & (d.index.dayofweek < 5)
         lost = {
-            "earthworks": (rain >= 14) * 1.0 + ((rain < 14) & (before > 20)) * 0.5,
+            "earthworks": (rain >= 18.5) * 1.0 + ((rain < 18.5) & (before > 20)) * 0.5,
             "paving": ((rain >= 2) | (before > 5) | (d.high_c < 7) | (d.low_c < 0)) * 1.0,
             "concrete": ((rain >= 5) | (d.high_c >= 32)) * 1.0,
         }
